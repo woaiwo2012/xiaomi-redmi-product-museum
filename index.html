@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小米 · Redmi 产品时光馆</title>
+  <meta name="description" content="展示 Xiaomi 与 Redmi 历年来发布过的产品：手机、平板、电视、笔记本、穿戴、智能家居、大家电、路由器与配件，以及发布盛典大事记。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部导航（每个按钮均带二级菜单） -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Logo 菜单 -->
+      <div class="menu logo-menu">
+        <button class="brand menu-trigger" aria-haspopup="true">
+          <span class="brand-mark">MI</span>
+          <span class="brand-text">小米 · Redmi 产品时光馆</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="menu-panel">
+          <a href="#top">回到馆首</a>
+          <a href="#all">全部产品</a>
+          <a href="#" data-scroll="about">关于本馆</a>
+          <a href="#" data-scroll="note">数据说明</a>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <!-- 品牌 -->
+        <div class="menu">
+          <button class="menu-trigger" aria-haspopup="true">品牌 <span class="caret">▾</span></button>
+          <div class="menu-panel">
+            <a href="#" data-brand="小米">Xiaomi 小米</a>
+            <a href="#" data-brand="Redmi">Redmi 红米</a>
+            <a href="#" data-brand="米家">米家 Mijia</a>
+            <a href="#" data-brand="生态链">生态链企业</a>
+          </div>
+        </div>
+        <!-- 商品分类 -->
+        <div class="menu">
+          <button class="menu-trigger" aria-haspopup="true">商品分类 <span class="caret">▾</span></button>
+          <div class="menu-panel">
+            <a href="#all" data-cat="phone">手机</a>
+            <a href="#all" data-cat="tablet">平板</a>
+            <a href="#all" data-cat="tv">电视</a>
+            <a href="#all" data-cat="laptop">笔记本</a>
+            <a href="#all" data-cat="watch">智能穿戴</a>
+            <a href="#all" data-cat="home">智能家居</a>
+            <a href="#all" data-cat="appliance">大家电</a>
+            <a href="#all" data-cat="router">路由器</a>
+            <a href="#all" data-cat="acc">配件周边</a>
+          </div>
+        </div>
+        <!-- 经典机型 -->
+        <div class="menu">
+          <button class="menu-trigger" aria-haspopup="true">经典机型 <span class="caret">▾</span></button>
+          <div class="menu-panel">
+            <a href="#classic" data-tag="里程碑">里程碑产品</a>
+            <a href="#classic" data-tag="性价比">性价比之王</a>
+            <a href="#classic" data-tag="旗舰">年度旗舰</a>
+          </div>
+        </div>
+        <!-- 发布盛典 -->
+        <div class="menu">
+          <button class="menu-trigger" aria-haspopup="true">发布盛典 <span class="caret">▾</span></button>
+          <div class="menu-panel">
+            <a href="#promo" data-era="2011-2015">2011 – 2015</a>
+            <a href="#promo" data-era="2016-2020">2016 – 2020</a>
+            <a href="#promo" data-era="2021-2026">2021 – 2026</a>
+          </div>
+        </div>
+        <!-- 关于 -->
+        <div class="menu">
+          <button class="menu-trigger" aria-haspopup="true">关于 <span class="caret">▾</span></button>
+          <div class="menu-panel">
+            <a href="#" data-scroll="about">本馆介绍</a>
+            <a href="#" data-scroll="note">数据说明</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 发展史入口 -->
+      <button class="history-entry" data-open-history aria-label="查看小米与红米发展史">📜 发展史</button>
+
+      <!-- 搜索菜单 -->
+      <div class="menu search-menu">
+        <button class="icon-btn menu-trigger" aria-label="搜索与筛选">🔍 <span class="caret">▾</span></button>
+        <div class="menu-panel search-panel">
+          <input type="text" id="searchInput" placeholder="搜索产品，如 小米6 / Redmi K" />
+          <div class="filter-row">
+            <span>品牌：</span>
+            <button class="chip" data-brand="全部">全部</button>
+            <button class="chip" data-brand="小米">小米</button>
+            <button class="chip" data-brand="Redmi">Redmi</button>
+            <button class="chip" data-brand="米家">米家</button>
+          </div>
+          <div class="filter-row">
+            <span>年代：</span>
+            <button class="chip" data-era="全部">全部</button>
+            <button class="chip" data-era="2011-2015">11-15</button>
+            <button class="chip" data-era="2016-2020">16-20</button>
+            <button class="chip" data-era="2021-2026">21-26</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 轮播图：历代经典 -->
+    <section class="hero" aria-label="历代经典轮播">
+      <div class="carousel" id="carousel">
+        <div class="slides" id="slides"><!-- JS 注入 --></div>
+        <button class="carousel-arrow prev" id="prevSlide" aria-label="上一张">‹</button>
+        <button class="carousel-arrow next" id="nextSlide" aria-label="下一张">›</button>
+        <div class="dots" id="dots"><!-- JS 注入 --></div>
+      </div>
+    </section>
+
+    <!-- 首页视频展示 -->
+    <section class="home-video" id="homeVideo" aria-label="小米官方视频">
+      <div class="container home-video-inner">
+        <div class="section-head">
+          <h2 class="section-title">官方视频</h2>
+          <span class="section-sub">小米品牌官方宣传片</span>
+        </div>
+        <div class="home-video-frame">
+          <video class="home-video-player" src="media/mi-intro.mp4" controls preload="metadata" playsinline poster=""></video>
+        </div>
+        <p class="home-video-caption">此视频来自 <a href="https://www.mi.com" target="_blank" rel="noopener noreferrer">www.mi.com</a></p>
+      </div>
+    </section>
+
+    <!-- 发展史入口条 -->
+    <section class="history-banner" aria-label="发展史入口">
+      <div class="history-banner-inner">
+        <div class="hb-text">
+          <h3>小米 · Redmi 发展史时间轴</h3>
+          <p>从 2010 年公司成立到今天，一条时间轴回顾两大品牌与生态的关键时刻</p>
+        </div>
+        <button class="history-entry" data-open-history>📜 进入发展史时间轴 →</button>
+      </div>
+    </section>
+
+    <!-- 商品分类入口 -->
+    <section class="container cat-bar" id="category" aria-label="商品分类">
+      <h2 class="section-title">按品类浏览</h2>
+      <p class="section-sub">点击任意品类，展开 Xiaomi / Redmi 对应系列</p>
+      <div class="cat-grid" id="catGrid"><!-- JS 注入 --></div>
+    </section>
+
+    <!-- 经典机型展示 -->
+    <section class="container classic-section" id="classic" aria-label="经典机型展示">
+      <div class="section-head">
+        <h2 class="section-title">经典机型</h2>
+        <span class="section-sub">两大品牌的标杆之作</span>
+      </div>
+      <div class="product-grid" id="classicGrid"><!-- JS 注入 --></div>
+    </section>
+
+    <!-- 发布盛典 / 大事记 -->
+    <section class="promo-section" id="promo" aria-label="发布盛典与大事记">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title light">发布盛典 · 大事记</h2>
+          <span class="section-sub light">那些定义时代的产品瞬间</span>
+        </div>
+        <div class="timeline" id="timeline"><!-- JS 注入 --></div>
+      </div>
+    </section>
+
+    <!-- 全部产品 -->
+    <section class="container all-section" id="all" aria-label="全部产品列表">
+      <div class="section-head">
+        <h2 class="section-title">全部产品</h2>
+        <span class="section-sub">Xiaomi 与 Redmi 历年来发布过的产品（按品类）</span>
+      </div>
+      <div class="brand-filter" id="brandFilter">
+        <button class="chip active" data-brand="全部">全部品牌</button>
+        <button class="chip" data-brand="小米">Xiaomi 小米</button>
+        <button class="chip" data-brand="Redmi">Redmi 红米</button>
+        <button class="chip" data-brand="米家">米家 Mijia</button>
+        <button class="chip" data-brand="生态链">生态链</button>
+      </div>
+      <div id="allProducts"><!-- JS 按分类注入 --></div>
+    </section>
+
+    <!-- 关于 / 说明 -->
+    <section class="container about-section" id="about" aria-label="关于本馆">
+      <div class="about-card" id="aboutCard">
+        <h2 class="section-title">关于本馆</h2>
+        <p>本馆是一个非官方的产品展示项目，集中呈现 Xiaomi 与 Redmi 自 2011 年以来的代表性产品，方便回顾两大品牌的发展脉络。</p>
+      </div>
+      <div class="about-card" id="noteCard">
+        <h2 class="section-title">数据说明</h2>
+        <p>所列产品为各品类的代表性机型，并非完整发布清单；年份、价格以公开发布信息为参考。本页仅用于产品展示与学习，与小米官方无关。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 发展史全屏时间轴视图 -->
+  <div class="history-view" id="historyView" role="dialog" aria-modal="true" aria-label="小米与红米发展史">
+    <div class="hv-header">
+      <div class="hv-title">📜 小米 · Redmi 发展史 <small>2010 – 2027</small></div>
+      <div class="hv-filters">
+        <button class="hv-chip active" data-htype="all">全部</button>
+        <button class="hv-chip" data-htype="xiaomi">小米</button>
+        <button class="hv-chip" data-htype="redmi">Redmi</button>
+        <button class="hv-chip" data-htype="company">公司里程碑</button>
+      </div>
+      <button class="hv-close" id="closeHistory" aria-label="关闭">✕</button>
+    </div>
+    <div class="hv-body">
+      <p class="hv-intro">一条完整的时间轴，串起小米与红米从创立至今的关键产品与里程碑。使用上方筛选可只看某一条线；按 Esc 或点右上角 ✕ 返回。</p>
+      <div class="hv-timeline" id="historyTimeline"><!-- JS 注入 --></div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>浏览</h4>
+        <a href="#category">商品分类</a><a href="#classic">经典机型</a><a href="#promo">发布盛典</a>
+      </div>
+      <div class="footer-col">
+        <h4>品牌</h4>
+        <a href="#" data-brand="小米">Xiaomi</a><a href="#" data-brand="Redmi">Redmi</a><a href="#" data-brand="米家">米家</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <a href="#" data-scroll="about">本馆介绍</a><a href="#" data-scroll="note">数据说明</a>
+      </div>
+      <div class="footer-col">
+        <h4>提示</h4>
+        <span class="footer-note">所有导航按钮均含二级菜单，点击 ▾ 展开</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>本页面为产品展示 Demo，非小米官方页面，仅供学习交流。</p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部（带跳转菜单） -->
+  <div class="menu back-menu">
+    <button class="back-top menu-trigger" id="backTop" aria-label="快速跳转">↑ <span class="caret">▾</span></button>
+    <div class="menu-panel back-panel">
+      <a href="#top">回到馆首</a>
+      <a href="#category">商品分类</a>
+      <a href="#classic">经典机型</a>
+      <a href="#promo">发布盛典</a>
+      <a href="#all">全部产品</a>
+      <a href="#" data-open-history>发展史时间轴</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
